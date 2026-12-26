@@ -1,8 +1,19 @@
-# Quilldrop
+<p align="center"><img src="docs/icon.png" width="100" alt="Quilldrop feather and ink drop"></p>
+<h1 align="center">Quilldrop for Mac</h1>
+<p align="center">Write on a clean page, edit a Word document or print a letter at the right size.</p>
+<p align="center">
+  <a href="https://github.com/Shahzer7/Quilldrop/releases/latest"><strong>Download for Apple silicon</strong></a> ·
+  <a href="#build-and-run">Build from source</a> ·
+  <a href="#print-on-a4-or-legal">Printing guide</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Shahzer7/Quilldrop/actions/workflows/mac.yml"><img alt="Build and test" src="https://github.com/Shahzer7/Quilldrop/actions/workflows/mac.yml/badge.svg"></a>
+  <img alt="Requires macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-355679">
+</p>
 
-A light, native Mac word processor for writing, editing and printing everyday documents. Quilldrop opens to a blank A4 page and keeps common formatting controls within reach.
+![Quilldrop showing a formatted field note with the paper selector set to A4](docs/editor.png)
 
-![Quilldrop editor displaying a sample field note on an A4 document](docs/editor.png)
+Quilldrop is a native Swift and AppKit word processor by [Hasan Nawaz Shahzer](https://github.com/Shahzer7). Start typing on a blank page or open a DOCX as an editable copy. Your original stays intact. Save locally, share a PDF or check page breaks before printing.
 
 ## Print on A4 or Legal
 
@@ -57,4 +68,4 @@ Scripts/run.sh Benchmark
 Scripts/run.sh Screenshot
 ```
 
-The smoke tests check 26 PDF layouts, 16 editable file round trips, list formatting, highlighting and tables. The screenshot script renders only the editor with generated sample text. The custom icon font and app icon ship in the project. Their source files are in Scripts. Regenerating the font requires Python, fontTools and Shapely.
+The smoke tests check 26 PDF layouts, 16 editable file round trips, list formatting, highlighting and tables. The screenshot script captures the editor window with sample text and adds a blue backdrop. The custom icon font and app icon ship in the project. Their source files are in Scripts. Regenerating the font requires Python, fontTools and Shapely.
