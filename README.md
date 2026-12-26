@@ -2,8 +2,8 @@
 <h1 align="center">Quilldrop for Mac</h1>
 <p align="center">Write on a clean page, edit a Word document or print a letter at the right size.</p>
 <p align="center">
-  <a href="https://github.com/Shahzer7/Quilldrop/releases/latest"><strong>Download for Apple silicon</strong></a> ·
-  <a href="#build-and-run">Build from source</a> ·
+  <a href="https://github.com/Shahzer7/Quilldrop/releases/latest/download/Quilldrop.dmg"><strong>Download for Mac (.dmg)</strong></a> ·
+  <a href="#install">Install</a> ·
   <a href="#print-on-a4-or-legal">Printing guide</a>
 </p>
 <p align="center">
@@ -14,6 +14,18 @@
 ![Quilldrop showing a formatted field note with the paper selector set to A4](docs/editor.png)
 
 Quilldrop is a native Swift and AppKit word processor by [Hasan Nawaz Shahzer](https://github.com/Shahzer7). Start typing on a blank page or open a DOCX as an editable copy. Your original stays intact. Save locally, share a PDF or check page breaks before printing.
+
+## Install
+
+**macOS 14 Sonoma or later · Apple silicon and Intel**. You don’t need Xcode or a GitHub account.
+
+1. [Download Quilldrop.dmg](https://github.com/Shahzer7/Quilldrop/releases/latest/download/Quilldrop.dmg) and double-click it.
+2. Drag **Quilldrop** into **Applications**. Quit any older version first.
+3. Eject the disk image and open Quilldrop from Applications.
+
+**First launch** — This build is locally signed and has not been notarized by Apple. If macOS blocks it because it cannot verify the developer, see [Apple’s guide](https://support.apple.com/en-us/102445). Only if you trust the download, open **System Settings → Privacy & Security** after trying to launch it and choose **Open Anyway**. Stop if the alert mentions malware or file damage. On managed Macs, contact your administrator if approval is unavailable.
+
+[Release notes, ZIP and checksums](https://github.com/Shahzer7/Quilldrop/releases/latest) · [Build from source](#build-and-run)
 
 ## Print on A4 or Legal
 
@@ -47,14 +59,14 @@ Quilldrop uses one paper size and uniform margins per document. Review imported 
 
 Requires macOS 14 or later and Xcode. Open **Quilldrop.xcodeproj**, select **Quilldrop** and press ⌘R. The app uses Swift, AppKit, TextKit and PDFKit with no external runtime dependencies.
 
-For a Release build and ZIP archive, run the following in the repository root.
+For a universal Release build, disk image and ZIP archive, run the following in the repository root.
 
 ```sh
 Scripts/build.sh
 open build/Build/Products/Release/Quilldrop.app
 ```
 
-The [release archive](https://github.com/Shahzer7/Quilldrop/releases) is built for Apple silicon and signed locally. It is not notarized. Building from source is the recommended route on other Macs.
+Release maintainers can set `DEVELOPER_ID_APPLICATION` to their Developer ID Application identity and `NOTARY_PROFILE` to a configured notarytool keychain profile before running the build script. The script then signs and notarizes the app and disk image.
 
 ## Performance and verification
 
