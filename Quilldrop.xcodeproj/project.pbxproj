@@ -1,0 +1,22 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+0000000000000000000000F5 = {isa = PBXFileReference; lastKnownFileType = file; path = Quilldrop/QuilldropInk.ttf; sourceTree = "<group>"; };
+0000000000000000000000D3 = {isa = PBXBuildFile; fileRef = 0000000000000000000000F5; };
+0000000000000000000000A1 = {isa = PBXProject; buildConfigurationList = 0000000000000000000000C1; compatibilityVersion = "Xcode 14.0"; mainGroup = 0000000000000000000000A2; targets = (0000000000000000000000A3,); };
+0000000000000000000000A2 = {isa = PBXGroup; children = (0000000000000000000000F5,0000000000000000000000F1,0000000000000000000000F2,0000000000000000000000F3,0000000000000000000000F4); sourceTree = "<group>"; };
+0000000000000000000000A3 = {isa = PBXNativeTarget; buildConfigurationList = 0000000000000000000000C2; buildPhases = (0000000000000000000000B1,0000000000000000000000B2); buildRules = (); dependencies = (); name = Quilldrop; productName = Quilldrop; productReference = 0000000000000000000000F3; productType = "com.apple.product-type.application"; };
+0000000000000000000000F1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quilldrop/main.swift; sourceTree = "<group>"; };
+0000000000000000000000F2 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Quilldrop/AppIcon.icns; sourceTree = "<group>"; };
+0000000000000000000000F3 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Quilldrop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+0000000000000000000000F4 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Quilldrop/Info.plist; sourceTree = "<group>"; };
+0000000000000000000000D1 = {isa = PBXBuildFile; fileRef = 0000000000000000000000F1; };
+0000000000000000000000D2 = {isa = PBXBuildFile; fileRef = 0000000000000000000000F2; };
+0000000000000000000000B1 = {isa = PBXSourcesBuildPhase; files = (0000000000000000000000D1,); };
+0000000000000000000000B2 = {isa = PBXResourcesBuildPhase; files = (0000000000000000000000D3,0000000000000000000000D2,); };
+0000000000000000000000C1 = {isa = XCConfigurationList; buildConfigurations = (0000000000000000000000E1,0000000000000000000000E2); defaultConfigurationName = Release; };
+0000000000000000000000C2 = {isa = XCConfigurationList; buildConfigurations = (0000000000000000000000E3,0000000000000000000000E4); defaultConfigurationName = Release; };
+0000000000000000000000E1 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = macosx; ALWAYS_SEARCH_USER_PATHS = NO; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; };
+0000000000000000000000E2 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = macosx; ALWAYS_SEARCH_USER_PATHS = NO;}; };
+0000000000000000000000E3 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = local.quilldrop.editor; PRODUCT_NAME = Quilldrop; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; INFOPLIST_FILE = Quilldrop/Info.plist; CODE_SIGN_IDENTITY = "-";}; };
+0000000000000000000000E4 = {isa = XCBuildConfiguration; name = Release; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = local.quilldrop.editor; PRODUCT_NAME = Quilldrop; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; INFOPLIST_FILE = Quilldrop/Info.plist; CODE_SIGN_IDENTITY = "-";}; };
+}; rootObject = 0000000000000000000000A1; }

@@ -1,0 +1,40 @@
+// Capture the actual editor content view with a sample document, never the desktop.
+prefs.register(defaults:["margin":54,"paper":1])
+let editor = try Editor()
+delegate.editors.append(editor)
+editor.window!.setContentSize(NSSize(width:1050,height:820))
+editor.showWindow(nil)
+let body = NSMutableAttributedString()
+let navy = NSColor(srgbRed:0.09,green:0.16,blue:0.23,alpha:1)
+let blue = NSColor(srgbRed:0.07,green:0.34,blue:0.65,alpha:1)
+func paragraph(_ string:String,_ size:CGFloat,_ weight:NSFont.Weight,_ gap:CGFloat,_ color:NSColor = navy) {
+    let style = NSMutableParagraphStyle()
+    style.paragraphSpacing = gap
+    style.lineHeightMultiple = 1.15
+    body.append(NSAttributedString(string:string+"\n",attributes:[.font:NSFont.systemFont(ofSize:size,weight:weight),.paragraphStyle:style,.foregroundColor:color]))
+}
+paragraph("FIELD NOTES     /     01",10,.bold,10,blue)
+paragraph("A morning on the coast",32,.bold,13)
+paragraph("At six, the tide was low enough to walk around the headland. We packed a thermos, two notebooks and a borrowed pair of binoculars.",14,.regular,20)
+paragraph("The first mile",19,.semibold,7)
+paragraph("A narrow path runs between the dunes and the water. Follow it past the old boat shed and take the wooden steps down to the beach.",14,.regular,18)
+paragraph("What to bring",19,.semibold,7)
+paragraph("•   A warm layer for the wind on the cliffs",14,.regular,4)
+paragraph("•   A tide chart and a pencil",14,.regular,4)
+paragraph("•   Breakfast for the walk back",14,.regular,4)
+editor.text.textStorage!.setAttributedString(body)
+editor.text.setSelectedRange(NSRange(location:75,length:0))
+editor.text.scroll(.zero)
+editor.refresh()
+editor.paginate()
+let root = editor.window!.contentView!
+root.layoutSubtreeIfNeeded()
+let image = NSImage(size:root.bounds.size)
+let pixels = root.bitmapImageRepForCachingDisplay(in:root.bounds)!
+root.cacheDisplay(in:root.bounds,to:pixels)
+image.lockFocus()
+NSColor(white:0.97,alpha:1).setFill()
+root.bounds.fill()
+pixels.draw(in:root.bounds,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:false,hints:nil)
+image.unlockFocus()
+try NSBitmapImageRep(data:image.tiffRepresentation!)!.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:"docs/editor.png"))
